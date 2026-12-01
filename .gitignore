@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+api.log
+reports/junit.xml
+performance/result_failures.csv
+performance/result_exceptions.csv
+performance/result_stats_history.csv
