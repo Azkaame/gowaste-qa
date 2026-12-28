@@ -39,19 +39,16 @@ def test_tc_trx_03_invalid_waste_type_rejected(client, citizen):
     assert create(client, citizen, waste_type="plastik").status_code == 400
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-001: see bug-reports/BUG-001.md")
 def test_tc_trx_04_negative_weight_rejected(client, citizen):
     """TC-TRX-04: negative weight must be rejected."""
     assert create(client, citizen, estimated_weight=-5).status_code in (400, 422)
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-001: see bug-reports/BUG-001.md")
 def test_tc_trx_05_zero_weight_rejected(client, citizen):
     """TC-TRX-05: zero weight must be rejected."""
     assert create(client, citizen, estimated_weight=0).status_code in (400, 422)
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-002: see bug-reports/BUG-002.md")
 def test_tc_trx_06_out_of_range_coordinates_rejected(client, citizen):
     """TC-TRX-06: latitude must be within -90..90."""
     assert create(client, citizen, latitude=999, longitude=999).status_code in (400, 422)
@@ -59,14 +56,12 @@ def test_tc_trx_06_out_of_range_coordinates_rejected(client, citizen):
 
 def test_tc_trx_07_photo_upload_valid_jpeg(client, citizen):
     """TC-TRX-07: a valid base64 JPEG is saved and a photo_url is returned."""
-    tiny_jpeg = base64.b64encode(bytes.fromhex(
-        "ffd8ffe000104a46494600010100000100010000ffdb004300" + "08" * 64 + "ffd9")).decode()
+    tiny_jpeg = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAACAAIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDPooorjOA//9k="
     r = create(client, citizen, photo_base64=tiny_jpeg)
     assert r.status_code == 200
     assert r.json()["photo_url"].startswith("/api/uploads/")
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-003: see bug-reports/BUG-003.md")
 def test_tc_trx_08_photo_upload_non_image_rejected(client, citizen):
     """TC-TRX-08: data that is not an image must not be stored as a photo."""
     not_image = base64.b64encode(b"<?php echo 'not an image'; ?>").decode()

@@ -32,7 +32,7 @@ failed = sum(r[3].startswith("Fail") for r in rows)
 lines = [
     "# API Test Cases & Results",
     "",
-    "Executed automatically with pytest against `mobile-app-GoWaste@c26f740` on 2026-12-01.",
+    "Executed automatically with pytest against `mobile-app-GoWaste@f3b726c` on 2026-12-28.",
     "Full HTML report: [`reports/api-test-report.html`](../reports/api-test-report.html).",
     "",
     f"**{passed} passed, {failed} failed** out of {len(rows)} cases. Every failure is logged in [`bug-reports/`](../bug-reports/).",

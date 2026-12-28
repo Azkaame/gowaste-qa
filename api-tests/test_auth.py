@@ -45,7 +45,6 @@ def test_tc_auth_05_register_missing_field_rejected(client):
     assert r.status_code == 422
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-005: see bug-reports/BUG-005.md")
 def test_tc_auth_06_register_invalid_email_format_rejected(client):
     """TC-AUTH-06: e-mail must have a valid format."""
     r = client.post("/auth/register", json={
@@ -53,7 +52,6 @@ def test_tc_auth_06_register_invalid_email_format_rejected(client):
     assert r.status_code in (400, 422)
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-006: see bug-reports/BUG-006.md")
 def test_tc_auth_07_register_short_password_rejected(client):
     """TC-AUTH-07: password shorter than 6 characters is rejected (app UI enforces min 6)."""
     r = client.post("/auth/register", json={

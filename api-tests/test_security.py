@@ -4,7 +4,6 @@ import pytest
 from conftest import auth, register
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-004: see bug-reports/BUG-004.md")
 def test_tc_sec_01_seed_endpoint_requires_auth(client):
     """TC-SEC-01: the data-seeding endpoint must not be callable anonymously."""
     r = client.post("/seed/articles")
