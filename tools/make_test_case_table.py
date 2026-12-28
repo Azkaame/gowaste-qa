@@ -35,7 +35,7 @@ lines = [
     "Executed automatically with pytest against `mobile-app-GoWaste@f3b726c` on 2026-12-28.",
     "Full HTML report: [`reports/api-test-report.html`](../reports/api-test-report.html).",
     "",
-    f"**{passed} passed, {failed} failed** out of {len(rows)} cases. Every failure is logged in [`bug-reports/`](../bug-reports/).",
+    f"**{passed} passed, {failed} failed** out of {len(rows)} cases. Bugs found in earlier runs are logged in [`bug-reports/`](../bug-reports/).",
     "",
     "| ID | Test case (expected behaviour) | File | Result |",
     "|---|---|---|---|",
